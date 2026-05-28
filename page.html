@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bucin Full Animate</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      overflow:hidden;
+      background:linear-gradient(135deg,#ff4d6d,#ff758f,#ff8fa3);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+    }
+
+    /* BACKGROUND */
+
+    .bg-blur{
+      position:absolute;
+      width:500px;
+      height:500px;
+      border-radius:50%;
+      background:rgba(255,255,255,0.15);
+      filter:blur(80px);
+      animation:float 8s ease-in-out infinite alternate;
+    }
+
+    .bg-blur:nth-child(1){
+      top:-100px;
+      left:-100px;
+    }
+
+    .bg-blur:nth-child(2){
+      bottom:-100px;
+      right:-100px;
+      animation-delay:2s;
+    }
+
+    @keyframes float{
+      from{
+        transform:translateY(0px) translateX(0px);
+      }
+      to{
+        transform:translateY(40px) translateX(20px);
+      }
+    }
+
+    /* CARD */
+
+    .container{
+      position:relative;
+      width:90%;
+      max-width:430px;
+      padding:40px 30px;
+      border-radius:30px;
+      backdrop-filter:blur(18px);
+      background:rgba(255,255,255,0.12);
+      border:1px solid rgba(255,255,255,0.2);
+      box-shadow:0 10px 40px rgba(0,0,0,0.2);
+      text-align:center;
+      color:white;
+      z-index:2;
+      animation:fadeUp 1.3s ease;
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(50px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .glow{
+      position:absolute;
+      inset:0;
+      border-radius:30px;
+      padding:2px;
+
+      background:linear-gradient(
+        45deg,
+        rgba(255,255,255,0.7),
+        transparent,
+        rgba(255,255,255,0.7)
+      );
+
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+      mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+      -webkit-mask-composite:xor;
+      mask-composite:exclude;
+
+      animation:rotateGlow 6s linear infinite;
+    }
+
+    @keyframes rotateGlow{
+      100%{
+        transform:rotate(360deg);
+      }
+    }
+
+    /* HEART */
+
+    .heart{
+      font-size:90px;
+      animation:pulse 1.5s infinite;
+      filter:drop-shadow(0 0 12px rgba(255,255,255,0.7));
+    }
+
+    @keyframes pulse{
+      0%{
+        transform:scale(1);
+      }
+      50%{
+        transform:scale(1.2);
+      }
+      100%{
+        transform:scale(1);
+      }
+    }
+
+    h1{
+      margin-top:15px;
+      font-size:2.3rem;
+      font-weight:700;
+    }
+
+    .typing{
+      margin-top:15px;
+      font-size:1rem;
+      min-height:60px;
+      line-height:1.8;
+      color:rgba(255,255,255,0.9);
+    }
+
+    /* BUTTON */
+
+    .btn{
+      margin-top:25px;
+      padding:14px 28px;
+      border:none;
+      border-radius:999px;
+      background:white;
+      color:#ff4d6d;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s ease;
+      box-shadow:0 8px 20px rgba(0,0,0,0.2);
+      position:relative;
+      z-index:10;
+    }
+
+    .btn:hover{
+      transform:translateY(-5px) scale(1.05);
+      background:#ffe5ec;
+    }
+
+    /* FLOATING HEART */
+
+    .floating-heart{
+      position:absolute;
+      bottom:-20px;
+      color:rgba(255,255,255,0.8);
+      animation:rise linear forwards;
+      pointer-events:none;
+      z-index:1;
+    }
+
+    @keyframes rise{
+      from{
+        transform:translateY(0) scale(1);
+        opacity:1;
+      }
+      to{
+        transform:translateY(-110vh) scale(1.8);
+        opacity:0;
+      }
+    }
+
+    /* POPUP */
+
+    .paper-popup{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.55);
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      z-index:999;
+
+      opacity:0;
+      visibility:hidden;
+      pointer-events:none;
+
+      transition:0.5s ease;
+
+      backdrop-filter:blur(6px);
+    }
+
+    .paper-popup.show{
+      opacity:1;
+      visibility:visible;
+      pointer-events:auto;
+    }
+
+    /* LANDSCAPE PAPER */
+
+    .paper-content{
+      width:90%;
+      max-width:850px;
+      min-height:420px;
+
+      background:#fff9fb;
+      border-radius:30px;
+      padding:30px;
+
+      display:flex;
+      flex-direction:row;
+      align-items:center;
+      justify-content:space-between;
+      gap:30px;
+
+      position:relative;
+      overflow:hidden;
+
+      transform:scale(0.3) rotate(-15deg);
+      opacity:0;
+      filter:blur(10px);
+
+      transition:0.7s cubic-bezier(.17,.89,.32,1.49);
+
+      box-shadow:0 20px 50px rgba(0,0,0,0.3);
+    }
+
+    .paper-popup.show .paper-content{
+      transform:scale(1) rotate(0deg);
+      opacity:1;
+      filter:blur(0);
+    }
+
+    .paper-content::before{
+      content:'';
+      position:absolute;
+      inset:0;
+
+      background:repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent 28px,
+        rgba(255,182,193,0.2) 29px
+      );
+
+      pointer-events:none;
+    }
+
+    /* PHOTO */
+
+    .paper-photo{
+      flex:1;
+      height:340px;
+      z-index:2;
+      animation:photoFloat 3s ease-in-out infinite alternate;
+    }
+
+    .paper-photo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:25px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    @keyframes photoFloat{
+      from{
+        transform:translateY(0px);
+      }
+      to{
+        transform:translateY(-10px);
+      }
+    }
+
+    /* TEXT */
+
+    .paper-text{
+      flex:1;
+      z-index:2;
+    }
+
+    .paper-text h2{
+      font-size:2.2rem;
+      color:#ff4d6d;
+      margin-bottom:20px;
+    }
+
+    .paper-text p{
+      font-size:1rem;
+      line-height:2;
+      color:#444;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:700px){
+
+      .paper-content{
+        flex-direction:row;
+        min-height:auto;
+        padding:20px;
+        gap:15px;
+      }
+
+      .paper-photo{
+        height:200px;
+      }
+
+      .paper-text h2{
+        font-size:1.4rem;
+      }
+
+      .paper-text p{
+        font-size:0.85rem;
+        line-height:1.7;
+      }
+
+      h1{
+        font-size:1.8rem;
+      }
+
+      .heart{
+        font-size:70px;
+      }
+
+      .typing{
+        font-size:0.95rem;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- BLUR -->
+
+  <div class="bg-blur"></div>
+  <div class="bg-blur"></div>
+
+  <!-- CARD -->
+
+  <div class="container">
+
+    <div class="glow"></div>
+
+    <div class="heart">❤️</div>
+
+    <h1>Hai Kamu ✨</h1>
+
+    <div class="typing" id="typing"></div>
+
+    <button class="btn" id="loveBtn">
+      Klik Aku 💌
+    </button>
+
+  </div>
+
+  <!-- POPUP -->
+
+  <div class="paper-popup" id="popup">
+
+    <div class="paper-content">
+
+      <div class="paper-photo">
+        <img src="gam.jpeg">
+      </div>
+
+      <div class="paper-text">
+
+        <h2>Untuk Kamu ❤️</h2>
+
+        <p>
+          Aku Gkk Tau Setelah kejadian itu aku ngerasa semuanya berakhir,tapi aku salah setelah bertemu denganmu aku ngerasa bahwa semuanya memang harus berjalan lagi dengan semestinya,terimakasih ya aull cantik telah membuka sudut pandangku yang lain,sehat sehat cantik 🌹✨
+          <br><br>
+          Kalau dunia ini gelap,
+          senyum kamu selalu jadi cahaya paling terang buat aku ❤️
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- MUSIC -->
+
+  <audio id="bgMusic" autoplay loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+
+    /* TYPING */
+
+    const text =
+      "Terimakasih Aull Sudah Berbagi Kebahagiaan dan Sudah Mau Mendengarkan Apa yang Saya Rasain,klik tulisan di bawah ya!✨❤️";
+
+    const typing = document.getElementById("typing");
+
+    let index = 0;
+
+    function typeText(){
+
+      if(index < text.length){
+
+        typing.innerHTML += text.charAt(index);
+
+        index++;
+
+        setTimeout(typeText,45);
+
+      }
+
+    }
+
+    typeText();
+
+    /* FLOATING HEART */
+
+    function createHeart(){
+
+      const heart = document.createElement("div");
+
+      heart.classList.add("floating-heart");
+
+      heart.innerHTML = "❤";
+
+      heart.style.left = Math.random() * 100 + "vw";
+
+      heart.style.fontSize =
+        Math.random() * 25 + 15 + "px";
+
+      heart.style.animationDuration =
+        Math.random() * 4 + 4 + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+
+        heart.remove();
+
+      },8000);
+
+    }
+
+    setInterval(createHeart,250);
+
+    /* BUTTON POPUP */
+
+    window.addEventListener("DOMContentLoaded", () => {
+
+      const btn = document.getElementById("loveBtn");
+
+      const popup = document.getElementById("popup");
+
+      btn.addEventListener("click", () => {
+
+        popup.classList.add("show");
+
+      });
+
+      popup.addEventListener("click", (e) => {
+
+        if(e.target === popup){
+
+          popup.classList.remove("show");
+
+        }
+
+      });
+
+    });
+
+    /* MUSIC AUTOPLAY */
+
+    const music = document.getElementById("bgMusic");
+
+    window.addEventListener("load", () => {
+
+      const playPromise = music.play();
+
+      if(playPromise !== undefined){
+
+        playPromise
+          .then(() => {
+
+            console.log("Music autoplay success");
+
+          })
+          .catch(() => {
+
+            document.body.addEventListener("click", () => {
+
+              music.play();
+
+            }, { once:true });
+
+          });
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
